@@ -11,13 +11,11 @@
   <title>ルートメモ</title>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/854/854878.png">
-  <!-- 360度回転対応の無料地図エンジン MapLibre GL JS -->
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body, html { margin: 0; padding: 0; height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; overflow: hidden; background: #090d16; }
 
-    /* アプリ本体（ログイン前は完全に非表示） */
     #appMain { display: none; width: 100%; height: 100%; position: relative; }
     #map { width: 100%; height: 100%; }
 
@@ -34,7 +32,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 20px;
     }
     .login-card {
       width: 100%;
@@ -42,12 +40,12 @@
       background: rgba(15, 23, 42, 0.92);
       border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 20px;
-      padding: 36px 24px 32px;
+      padding: 30px 24px 26px;
       box-shadow: 0 24px 48px rgba(0,0,0,0.75);
       text-align: center;
     }
-    .app-title { font-size: 28px; font-weight: 800; letter-spacing: 1px; margin: 0; color: #fff; }
-    .app-subtitle { font-size: 13px; color: #94a3b8; margin: 6px 0 12px; }
+    .app-title { font-size: 26px; font-weight: 800; letter-spacing: 1px; margin: 0; color: #fff; }
+    .app-subtitle { font-size: 12px; color: #94a3b8; margin: 4px 0 10px; }
     .app-version {
       display: inline-block;
       background: #020617;
@@ -57,7 +55,7 @@
       font-weight: bold;
       padding: 3px 12px;
       border-radius: 20px;
-      margin-bottom: 26px;
+      margin-bottom: 20px;
     }
     .login-label {
       display: block;
@@ -69,7 +67,7 @@
     }
     .login-input {
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       border-radius: 12px;
       border: 1px solid #334155;
       background: #020617;
@@ -77,28 +75,27 @@
       font-size: 18px;
       text-align: center;
       letter-spacing: 4px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       outline: none;
     }
     .login-input:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
     .login-btn {
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       border-radius: 12px;
       border: none;
       background: linear-gradient(135deg, #2563eb, #1d4ed8);
       color: #fff;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
     }
-    .login-error { color: #f87171; font-size: 13px; margin-top: 12px; min-height: 18px; font-weight: bold; }
+    .login-error { color: #f87171; font-size: 13px; margin-top: 10px; min-height: 18px; font-weight: bold; }
 
     /* ==========================================
        2. 通常時の上部検索＆メニューバー
     ========================================== */
-    .top-container { position: fixed; top: max(46px, env(safe-area-inset-top)); left: 10px; right: 10px; z-index: 1000; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+    .top-container { position: fixed; top: max(14px, env(safe-area-inset-top)); left: 10px; right: 10px; z-index: 1000; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
     .search-row { display: flex; gap: 6px; pointer-events: auto; align-items: center; }
     .btn-menu {
       background: #111827;
@@ -117,9 +114,8 @@
     .btn { pointer-events: auto; padding: 10px 11px; background: #fff; border: 2px solid #1f2937; border-radius: 10px; font-weight: bold; font-size: 13px; box-shadow: 0 3px 8px rgba(0,0,0,0.2); cursor: pointer; white-space: nowrap; }
     .btn-qr { background: #111827; color: #fff; }
 
-    /* 予測検索結果リスト */
-    .search-results { pointer-events: auto; background: #fff; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.3); max-height: 280px; overflow-y: auto; display: none; border: 1px solid #ccc; }
-    .search-item { padding: 11px 12px; border-bottom: 1px solid #eee; font-size: 14px; cursor: pointer; line-height: 1.4; color: #111; }
+    .search-results { pointer-events: auto; background: #fff; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.3); max-height: 240px; overflow-y: auto; display: none; border: 1px solid #ccc; }
+    .search-item { padding: 10px 12px; border-bottom: 1px solid #eee; font-size: 14px; cursor: pointer; line-height: 1.4; color: #111; }
     .search-item:last-child { border-bottom: none; }
     .badge-saved { display: inline-block; background: #16a34a; color: #fff; font-size: 11px; font-weight: bold; padding: 2px 6px; border-radius: 4px; margin-right: 5px; }
     .badge-addr { display: inline-block; background: #2563eb; color: #fff; font-size: 11px; font-weight: bold; padding: 2px 6px; border-radius: 4px; margin-right: 5px; }
@@ -127,12 +123,12 @@
     .badge-dist { display: inline-block; background: #e5e7eb; color: #374151; font-size: 11px; padding: 2px 6px; border-radius: 4px; margin-left: 5px; }
 
     /* ==========================================
-       3. 本格カーナビ案内UI（添付画像風グリーンパネル＆下部ダークバー）
+       3. カーナビ案内UI（縦画面・横画面自動最適化）
     ========================================== */
     .nav-hud-top {
       display: none;
       position: fixed;
-      top: max(44px, env(safe-area-inset-top));
+      top: max(12px, env(safe-area-inset-top));
       left: 10px;
       right: 10px;
       z-index: 1500;
@@ -142,65 +138,62 @@
     }
     .nav-main-card {
       width: 100%;
-      background: #065f46;
+      background: rgba(6, 95, 70, 0.96);
       color: #ffffff;
-      border-radius: 16px;
-      padding: 14px 16px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       pointer-events: auto;
-      border: 1px solid rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.18);
     }
     .nav-arrow-box {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-width: 68px;
+      min-width: 62px;
     }
-    .nav-arrow-icon {
-      font-size: 38px;
-      font-weight: 900;
-      line-height: 1;
-      margin-bottom: 4px;
-    }
-    .nav-step-dist {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-    }
-    .nav-road-info {
-      flex: 1;
-      min-width: 0;
-    }
-    .nav-direction-label {
-      font-size: 13px;
-      color: #a7f3d0;
-      font-weight: bold;
-      margin-bottom: 2px;
-    }
-    .nav-street-name {
-      font-size: 20px;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .nav-arrow-icon { font-size: 34px; font-weight: 900; line-height: 1; margin-bottom: 2px; }
+    .nav-step-dist { font-size: 17px; font-weight: 800; }
+    .nav-road-info { flex: 1; min-width: 0; }
+    .nav-direction-label { font-size: 12px; color: #a7f3d0; font-weight: bold; }
+    .nav-street-name { font-size: 18px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .nav-next-pill {
-      background: #064e3b;
+      background: rgba(6, 78, 59, 0.95);
       color: #ecfdf5;
-      padding: 7px 14px;
-      border-radius: 0 0 12px 12px;
-      margin-left: 16px;
-      font-size: 13px;
+      padding: 5px 12px;
+      border-radius: 0 0 10px 10px;
+      margin-left: 14px;
+      font-size: 12px;
       font-weight: bold;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
       display: flex;
       align-items: center;
       gap: 6px;
       pointer-events: auto;
+    }
+
+    /* 交通規制注意トースト */
+    .caution-banner {
+      display: none;
+      position: fixed;
+      top: 128px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1600;
+      background: rgba(180, 83, 9, 0.96);
+      color: #fff;
+      border: 1px solid #fcd34d;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: bold;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+      white-space: nowrap;
+      pointer-events: none;
     }
 
     /* ナビ中の右サイド丸ボタン群 */
@@ -208,58 +201,151 @@
       display: none;
       position: fixed;
       right: 12px;
-      top: 195px;
+      top: 130px;
       z-index: 1500;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
     .nav-circle-btn {
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       background: rgba(17, 24, 39, 0.92);
       color: #fff;
-      border: 1px solid #374151;
-      font-size: 20px;
+      border: 2px solid #374151;
+      font-size: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 4px 12px rgba(0,0,0,0.4);
       cursor: pointer;
     }
+    .nav-circle-btn.active-blue { border-color: #38bdf8; background: #1e3a8a; }
     .nav-circle-btn.muted { color: #f87171; border-color: #f87171; }
+
+    /* デジタル速度計 ＆ 制限速度警告メーター */
+    .speedometer-box {
+      position: fixed;
+      left: 12px;
+      bottom: 86px;
+      z-index: 1450;
+      background: rgba(17, 24, 39, 0.92);
+      border: 2px solid #374151;
+      border-radius: 14px;
+      padding: 6px 10px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+      cursor: pointer;
+    }
+    .speedometer-box.overspeed {
+      background: rgba(185, 28, 28, 0.96);
+      border-color: #fca5a5;
+      animation: pulseWarn 0.7s infinite alternate;
+    }
+    @keyframes pulseWarn {
+      from { transform: scale(1); }
+      to { transform: scale(1.05); }
+    }
+    .speed-current {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 42px;
+    }
+    .speed-val { font-size: 20px; font-weight: 900; line-height: 1; }
+    .speed-unit { font-size: 9px; color: #9ca3af; font-weight: bold; }
+    .speed-limit-sign {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid #ef4444;
+      color: #111;
+      font-size: 13px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
     /* ナビ中の下部ダークバー */
     .nav-hud-bottom {
       display: none;
       position: fixed;
-      bottom: max(18px, env(safe-area-inset-bottom));
+      bottom: max(12px, env(safe-area-inset-bottom));
       left: 10px;
       right: 10px;
       z-index: 1500;
-      background: #111827;
+      background: rgba(17, 24, 39, 0.96);
       color: #fff;
-      border-radius: 20px;
-      padding: 14px 18px;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.6);
+      border-radius: 16px;
+      padding: 10px 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
       border: 1px solid #374151;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
     .nav-eta-block { display: flex; flex-direction: column; }
-    .nav-eta-time { font-size: 24px; font-weight: 800; color: #34d399; line-height: 1.1; }
-    .nav-eta-sub { font-size: 13px; color: #9ca3af; margin-top: 3px; font-weight: bold; }
+    .nav-eta-time { font-size: 20px; font-weight: 800; color: #34d399; line-height: 1.1; }
+    .nav-eta-sub { font-size: 12px; color: #9ca3af; margin-top: 2px; font-weight: bold; }
     .nav-end-btn {
       background: #ef4444;
       color: #fff;
       border: none;
-      border-radius: 30px;
-      padding: 12px 24px;
-      font-size: 16px;
+      border-radius: 24px;
+      padding: 10px 20px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+    }
+
+    /* ==========================================
+       ★ 横画面（ランドスケープ）専用コンパクト配置 ★
+       地図の視界を広く確保するため左右分割レイアウトに自動変形
+    ========================================== */
+    @media (orientation: landscape) {
+      .nav-hud-top {
+        top: 10px;
+        left: 10px;
+        right: auto;
+        width: 330px;
+      }
+      .nav-main-card { padding: 8px 12px; border-radius: 12px; }
+      .nav-arrow-icon { font-size: 26px; }
+      .nav-step-dist { font-size: 15px; }
+      .nav-street-name { font-size: 15px; }
+
+      .nav-hud-bottom {
+        top: auto;
+        bottom: 10px;
+        left: 10px;
+        right: auto;
+        width: 330px;
+        padding: 8px 12px;
+        border-radius: 12px;
+      }
+      .nav-eta-time { font-size: 17px; }
+      .nav-eta-sub { font-size: 11px; }
+      .nav-end-btn { padding: 8px 14px; font-size: 13px; }
+
+      .nav-side-controls {
+        top: 10px;
+        right: 10px;
+        flex-direction: row;
+      }
+      .speedometer-box {
+        left: auto;
+        right: 10px;
+        bottom: 10px;
+      }
+      .caution-banner {
+        top: 10px;
+        left: 52%;
+      }
     }
 
     /* ==========================================
@@ -289,7 +375,7 @@
     }
     .side-drawer.open { left: 0; }
     .drawer-header {
-      padding: 48px 16px 12px;
+      padding: 20px 16px 12px;
       background: #090d16;
       border-bottom: 1px solid #1f2937;
       display: flex;
@@ -333,11 +419,7 @@
       color: #fff;
       font-size: 14px;
     }
-    .drawer-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px;
-    }
+    .drawer-list { flex: 1; overflow-y: auto; padding: 12px; }
     .drawer-card {
       background: #1e293b;
       border: 1px solid #334155;
@@ -353,13 +435,34 @@
     .drawer-card-meta { font-size: 11px; color: #94a3b8; display: flex; justify-content: space-between; }
 
     /* ==========================================
-       5. 通常時の下部ステータス＆360度追尾ボタン
+       5. 通常時の下部ステータス ＆ 丸型位置情報マーク
     ========================================== */
-    .status-pill { position: fixed; bottom: 28px; left: 12px; z-index: 1000; background: rgba(17,24,39,0.92); color: #fff; padding: 9px 13px; border-radius: 20px; font-size: 12px; font-weight: bold; box-shadow: 0 2px 8px rgba(0,0,0,0.3); cursor: pointer; }
-    .btn-gps { position: fixed; bottom: 24px; right: 12px; z-index: 1000; background: #374151; color: #fff; border: 2px solid #fff; padding: 12px 15px; border-radius: 50px; font-size: 13px; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.35); cursor: pointer; }
-    .btn-gps.tracking-on { background: #2563eb; border-color: #93c5fd; }
+    .status-pill { position: fixed; bottom: 20px; left: 12px; z-index: 1000; background: rgba(17,24,39,0.92); color: #fff; padding: 9px 13px; border-radius: 20px; font-size: 12px; font-weight: bold; box-shadow: 0 2px 8px rgba(0,0,0,0.3); cursor: pointer; }
 
-    /* 現在地矢印マーカー（進行方向を指すナビアイコン） */
+    /* シンプルな丸型位置情報マーク */
+    .btn-loc-icon {
+      position: fixed;
+      bottom: 18px;
+      right: 12px;
+      z-index: 1000;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #1f2937;
+      color: #fff;
+      border: 2px solid #9ca3af;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+      cursor: pointer;
+    }
+    .btn-loc-icon.tracking-on {
+      background: #2563eb;
+      border-color: #93c5fd;
+    }
+
+    /* 現在地矢印マーカー */
     .nav-puck {
       width: 36px;
       height: 36px;
@@ -375,19 +478,9 @@
       font-weight: bold;
     }
 
-    /* 登録済みピン＆仮ピン */
-    .saved-pin-marker {
-      font-size: 28px;
-      cursor: pointer;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
-    }
-    .draft-pin-marker {
-      font-size: 34px;
-      cursor: pointer;
-      filter: drop-shadow(0 3px 5px rgba(0,0,0,0.6));
-    }
+    .saved-pin-marker { font-size: 28px; cursor: pointer; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
+    .draft-pin-marker { font-size: 34px; cursor: pointer; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.6)); }
 
-    /* MapLibre ポップアップ調整 */
     .maplibregl-popup-content {
       border-radius: 12px !important;
       padding: 14px !important;
@@ -401,7 +494,6 @@
     .edit { background: #f3f4f6; color: #111; border: 1px solid #ccc; }
     .del { background: #fee2e2; color: #b91c1c; }
 
-    /* モーダル共通 */
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 3000; align-items: center; justify-content: center; padding: 16px; }
     .modal-box { background: #fff; width: 100%; max-width: 400px; border-radius: 12px; padding: 20px; color: #111; }
     .modal-box h3 { margin: 0 0 12px; }
@@ -410,19 +502,17 @@
     .modal-actions button { flex: 1; padding: 12px; border-radius: 8px; font-weight: bold; border: none; font-size: 15px; cursor: pointer; }
     .save-btn { background: #16a34a; color: #fff; }
     .cancel-btn { background: #e5e7eb; color: #333; }
-
-    /* QRカメラ枠 */
     #qr-reader { width: 100%; border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
   </style>
 </head>
 <body>
 
-  <!-- 1. 黒ベースログイン画面（起動時・ログアウト時は必ず空欄） -->
+  <!-- 1. 黒ベースログイン画面 -->
   <div id="loginScreen">
     <div class="login-card">
       <h1 class="app-title" id="loginAppTitle">ルートメモ</h1>
       <div class="app-subtitle">宅配ルート＆配達メモ共有マップ</div>
-      <div class="app-version" id="loginAppVersion">Version 2.0.0</div>
+      <div class="app-version" id="loginAppVersion">Version 2.1.0</div>
       <label class="login-label" for="loginCodeInput">社員コードを入力してください</label>
       <input type="text" id="loginCodeInput" class="login-input" value="" placeholder="社員コード" inputmode="numeric" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter') submitLogin()">
       <button class="login-btn" onclick="submitLogin()">ログインして地図を開く</button>
@@ -430,7 +520,7 @@
     </div>
   </div>
 
-  <!-- 2. ログイン後に表示されるアプリ本体 -->
+  <!-- 2. アプリ本体 -->
   <div id="appMain">
     <!-- 左側スライド一覧ドロワー -->
     <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
@@ -438,7 +528,7 @@
       <div class="drawer-header">
         <div>
           <span class="drawer-title" id="drawerAppTitle">ルートメモ</span>
-          <span class="drawer-ver" id="drawerAppVersion">v2.0.0</span>
+          <span class="drawer-ver" id="drawerAppVersion">v2.1.0</span>
         </div>
         <button class="drawer-close" onclick="closeDrawer()">✕ 閉じる</button>
       </div>
@@ -485,11 +575,27 @@
       </div>
     </div>
 
-    <!-- ナビ案内中の右サイドボタン（音声・再検索・北向き/進行方向切替） -->
+    <!-- 交通規制・安全運転の注意バナー -->
+    <div id="cautionBanner" class="caution-banner">
+      ⚠️ 実際の交通規制・標識に従って走行してください
+    </div>
+
+    <!-- ナビ案内中の右サイド丸ボタン（現在地復帰・音声・再検索） -->
     <div id="navSideControls" class="nav-side-controls">
+      <button id="btnNavCenter" class="nav-circle-btn active-blue" onclick="recenterToMe()" title="現在地へ戻る">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="8"/></svg>
+      </button>
       <button id="btnVoiceToggle" class="nav-circle-btn" onclick="toggleVoiceMute()" title="音声案内ON/OFF">🔊</button>
       <button class="nav-circle-btn" onclick="recalculateRouteNow()" title="ルート再検索">🔄</button>
-      <button id="btnNavHeading" class="nav-circle-btn" onclick="toggleHeadingMode()" title="360度進行方向回転ON/OFF">🧭</button>
+    </div>
+
+    <!-- デジタル速度計 ＆ 制限速度警告（タップで上限切替: 60/50/40/30） -->
+    <div id="speedometerBox" class="speedometer-box" onclick="cycleSpeedLimit()" title="タップで制限速度上限を切替">
+      <div class="speed-current">
+        <span id="speedVal" class="speed-val">0</span>
+        <span class="speed-unit">km/h</span>
+      </div>
+      <div id="speedLimitSign" class="speed-limit-sign">60</div>
     </div>
 
     <!-- ナビ案内中の下部ダークバー -->
@@ -501,9 +607,16 @@
       <button class="nav-end-btn" onclick="stopNavigation()">終了</button>
     </div>
 
-    <!-- 通常時の下部ステータス＆360度追尾ボタン -->
+    <!-- 通常時の下部ステータス ＆ 位置情報マーク（丸アイコン） -->
     <div id="statusPill" class="status-pill" onclick="openDrawer()">📍 読込中...</div>
-    <button id="gpsTrackBtn" class="btn-gps tracking-on" onclick="toggleTracking()">🧭 追尾回転: ON</button>
+    <button id="gpsTrackBtn" class="btn-loc-icon tracking-on" onclick="onLocationIconClick()" title="現在地追尾・向き回転">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>
+        <circle cx="12" cy="12" r="8"/>
+      </svg>
+    </button>
+
     <div id="map"></div>
   </div>
 
@@ -540,9 +653,8 @@
     // アプリ基本設定 ＆ 社員コード10名登録リスト
     // ==========================================
     const APP_NAME = "ルートメモ";
-    const APP_VERSION = "v2.0.0";
+    const APP_VERSION = "v2.1.0";
 
-    // ★ここに社員コード（10人分）と名前を登録してください★
     const STAFF_LIST = {
       "1001": "管理者",
       "1002": "スタッフA",
@@ -570,18 +682,24 @@
     let editingPin = null;
     let tempLatLng = null;
 
-    // GPS・360度回転・ナビ状態
+    // GPS・回転・ナビ・速度状態
     let myMarker = null;
-    let lastPos = null;       // [lat, lng]
-    let currentHeading = 0;   // 0〜360度（北が0）
-    let isTracking = true;    // 追尾＆360度回転ON/OFF
-    let isNavigating = false; // ナビ案内中かどうか
-    let isVoiceMuted = false; // 音声案内ミュート状態
-    let navDestination = null; // { lat, lng, name }
-    let navSteps = [];        // OSRMから取得した案内ステップ配列
-    let navRouteCoords = [];  // ルート全体の座標配列 [[lng, lat], ...]
-    let spokenFlags = {};     // 同じ案内を何度も喋らないための記録
-    let isRerouting = false;  // リルート通信中ロック
+    let lastPos = null;         // [lat, lng]
+    let currentHeading = 0;     // 0〜360度
+    let isTracking = true;      // 現在地追尾ON/OFF
+    let isNavigating = false;
+    let isVoiceMuted = false;
+    let navDestination = null;
+    let navSteps = [];
+    let navRouteCoords = [];
+    let spokenFlags = {};
+    let isRerouting = false;
+    let lastMapUpdateMs = 0;
+
+    // 速度計 ＆ 制限速度警告
+    let speedLimitKmh = 60;     // 初期制限速度 60km/h（道路データ取得時は自動反映）
+    let lastSpeedWarnMs = 0;
+    let lastRoadCheckPos = null;
 
     document.title = APP_NAME;
     document.getElementById("loginAppTitle").innerText = APP_NAME;
@@ -589,14 +707,13 @@
     document.getElementById("drawerAppTitle").innerText = APP_NAME;
     document.getElementById("drawerAppVersion").innerText = APP_VERSION;
 
-    // 起動時・ページ復帰時に必ずログイン欄を空にする（入力数字を残さない）
     window.addEventListener("pageshow", () => {
       document.getElementById("loginCodeInput").value = "";
     });
     document.getElementById("loginCodeInput").value = "";
 
     // ==========================================
-    // ログイン・ログアウト処理
+    // ログイン・ログアウト
     // ==========================================
     function submitLogin() {
       const codeInput = document.getElementById("loginCodeInput");
@@ -610,7 +727,6 @@
 
       if (STAFF_LIST[rawCode]) {
         loggedInStaffName = STAFF_LIST[rawCode];
-        // 次回のために即座に入力欄を消去
         codeInput.value = "";
         document.getElementById("loginError").innerText = "";
         document.getElementById("loginScreen").style.display = "none";
@@ -619,7 +735,6 @@
         document.getElementById("drawerStaffName").innerText = `${loggedInStaffName} (${rawCode})`;
         document.getElementById("inputStaff").value = loggedInStaffName;
 
-        // iOS/Androidの音声合成をユーザー操作タイミングで有効化
         unlockSpeech();
         initMapAndData();
       } else {
@@ -637,7 +752,7 @@
     }
 
     // ==========================================
-    // 360度回転対応地図の初期化（MapLibre GL JS）
+    // 地図初期化（カクカク防止・高レスポンス追尾）
     // ==========================================
     function initMapAndData() {
       if (!map) {
@@ -662,7 +777,6 @@
         });
 
         map.on('load', () => {
-          // ルート案内用の青い太線レイヤーを準備
           map.addSource('nav-route', {
             type: 'geojson',
             data: { type: 'FeatureCollection', features: [] }
@@ -683,12 +797,11 @@
           });
         });
 
-        // ユーザーが指で地図を動かしたら自動追尾を一時OFF
+        // ユーザーが指でドラッグした時だけ一時的に追尾OFF
         map.on('dragstart', () => {
           if (isTracking) setTrackingState(false);
         });
 
-        // 地図タップで仮ピン（ナビ中は誤タップ防止のため無効）
         map.on('click', (e) => {
           if (isNavigating) return;
           if (e.originalEvent && e.originalEvent.target.closest('.maplibregl-marker')) return;
@@ -706,50 +819,36 @@
     function setTrackingState(state) {
       isTracking = state;
       const btn = document.getElementById("gpsTrackBtn");
-      const navBtn = document.getElementById("btnNavHeading");
+      const navBtn = document.getElementById("btnNavCenter");
       if (isTracking) {
         btn.classList.add("tracking-on");
-        btn.innerText = "🧭 追尾回転: ON";
-        if (navBtn) navBtn.style.borderColor = "#38bdf8";
-        if (lastPos && map) {
-          map.easeTo({
-            center: [lastPos[1], lastPos[0]],
-            bearing: currentHeading,
-            pitch: isNavigating ? 45 : 0,
-            duration: 500
-          });
-        }
+        if (navBtn) navBtn.classList.add("active-blue");
       } else {
         btn.classList.remove("tracking-on");
-        btn.innerText = "🧭 追尾回転: OFF";
-        if (navBtn) navBtn.style.borderColor = "#374151";
+        if (navBtn) navBtn.classList.remove("active-blue");
       }
     }
 
-    function toggleTracking() {
-      if (!isTracking) {
-        requestCompassPermission();
-        setTrackingState(true);
-        if (lastPos && map) {
-          map.easeTo({
-            center: [lastPos[1], lastPos[0]],
-            zoom: Math.max(map.getZoom(), 17),
-            bearing: currentHeading,
-            pitch: isNavigating ? 45 : 0,
-            duration: 600
-          });
-        }
-      } else {
-        setTrackingState(false);
-        if (map) map.easeTo({ bearing: 0, pitch: 0, duration: 500 });
+    // 位置情報マークを押したら即座に現在地へ戻って追尾ON
+    function onLocationIconClick() {
+      requestCompassPermission();
+      recenterToMe();
+    }
+
+    function recenterToMe() {
+      setTrackingState(true);
+      if (lastPos && map) {
+        map.jumpTo({
+          center: [lastPos[1], lastPos[0]],
+          zoom: isNavigating ? 17.5 : Math.max(map.getZoom(), 17),
+          bearing: currentHeading,
+          pitch: isNavigating ? 40 : 0
+        });
+      } else if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(pos => updateMyLocation(pos, true), () => {}, { enableHighAccuracy: true });
       }
     }
 
-    function toggleHeadingMode() {
-      toggleTracking();
-    }
-
-    // スマホの電子コンパス（向いている方角）を取得して360度回転に反映
     function requestCompassPermission() {
       if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
         DeviceOrientationEvent.requestPermission().then(res => {
@@ -760,25 +859,34 @@
       }
     }
 
+    let lastSpeed = 0;
+
     function handleCompass(e) {
       let heading = null;
       if (typeof e.webkitCompassHeading === "number") {
-        heading = e.webkitCompassHeading; // iPhone
+        heading = e.webkitCompassHeading;
       } else if (e.alpha !== null) {
-        heading = 360 - e.alpha; // Android
+        heading = 360 - e.alpha;
       }
       if (heading !== null && !isNaN(heading)) {
-        // 移動速度が出ていてGPS方位がある場合はGPS方位を優先し、停止中はコンパスを使う
-        if (!lastSpeed || lastSpeed < 1.2) {
-          currentHeading = heading;
-          if (isTracking && map && lastPos) {
-            map.setBearing(currentHeading);
+        // 停車中〜低速時はコンパス向きを使用（頻繁すぎる再描画を抑制してカクつき防止）
+        if (lastSpeed < 1.5) {
+          const diff = Math.abs(heading - currentHeading);
+          if (diff > 4 && diff < 356) {
+            currentHeading = heading;
+            if (myMarker) myMarker.setRotation(currentHeading);
+            const now = Date.now();
+            if (isTracking && map && lastPos && now - lastMapUpdateMs > 250) {
+              lastMapUpdateMs = now;
+              map.jumpTo({
+                center: [lastPos[1], lastPos[0]],
+                bearing: currentHeading
+              });
+            }
           }
         }
       }
     }
-
-    let lastSpeed = 0;
 
     function startGpsAndCompassWatch() {
       window.addEventListener('deviceorientation', handleCompass, true);
@@ -796,10 +904,14 @@
       if (!map) return;
       const lat = pos.coords.latitude;
       const lng = pos.coords.longitude;
-      lastSpeed = pos.coords.speed || 0;
+      lastSpeed = (pos.coords.speed !== null && pos.coords.speed >= 0) ? pos.coords.speed : 0;
 
-      // 移動中（時速約4.3km以上）でGPSから進行方位が取れる場合は進行方向を採用
-      if (pos.coords.heading !== null && !isNaN(pos.coords.heading) && lastSpeed >= 1.2) {
+      // 速度計の更新（m/s → km/h）
+      const kmh = Math.round(lastSpeed * 3.6);
+      updateSpeedometer(kmh);
+
+      // 走行中はGPSの進行方位を優先
+      if (pos.coords.heading !== null && !isNaN(pos.coords.heading) && lastSpeed >= 1.5) {
         currentHeading = pos.coords.heading;
       }
 
@@ -816,29 +928,83 @@
         myMarker.setLngLat([lng, lat]);
       }
 
-      // 自分の矢印アイコンも進行方向に向ける
       myMarker.setRotation(currentHeading);
 
+      // jumpToでアニメーション競合・カクつきを防ぎ即座に現在地へ追従
       if (forceMove) {
-        map.jumpTo({ center: [lng, lat], zoom: 17, bearing: currentHeading });
+        map.jumpTo({
+          center: [lng, lat],
+          zoom: isNavigating ? 17.5 : 17,
+          bearing: currentHeading,
+          pitch: isNavigating ? 40 : 0
+        });
       } else if (isTracking) {
-        map.easeTo({
+        lastMapUpdateMs = Date.now();
+        map.jumpTo({
           center: [lng, lat],
           bearing: currentHeading,
-          pitch: isNavigating ? 45 : 0,
-          duration: 600,
-          easing: t => t
+          pitch: isNavigating ? 40 : 0
         });
       }
 
-      // ナビ案内中なら進捗チェック・300m前音声案内・ルート逸脱再検索を実行
+      // 一定距離（150m）移動ごとに道路の制限速度データを非同期取得
+      if (!lastRoadCheckPos || calcDistanceMeters(lat, lng, lastRoadCheckPos[0], lastRoadCheckPos[1]) > 150) {
+        lastRoadCheckPos = [lat, lng];
+        fetchRoadMaxSpeed(lat, lng);
+      }
+
       if (isNavigating && navDestination) {
         updateNavigationProgress(lat, lng);
       }
     }
 
     // ==========================================
-    // 日本語音声案内エンジン（300m前・100m前・直前・リルート）
+    // 速度計 ＆ OpenStreetMap制限速度データ取得・警告
+    // ==========================================
+    function cycleSpeedLimit() {
+      const limits = [60, 50, 40, 30];
+      const idx = limits.indexOf(speedLimitKmh);
+      speedLimitKmh = limits[(idx + 1) % limits.length];
+      document.getElementById("speedLimitSign").innerText = speedLimitKmh;
+    }
+
+    async function fetchRoadMaxSpeed(lat, lng) {
+      try {
+        const query = `[out:json][timeout:4];way(around:25,${lat},${lng})["highway"]["maxspeed"];out tags 1;`;
+        const res = await fetch(`https://overpass-api.de/api/interpreter?data=${encodeURIComponent(query)}`);
+        const data = await res.json();
+        if (data && data.elements && data.elements.length > 0) {
+          const rawSpeed = String(data.elements[0].tags.maxspeed || "");
+          const num = parseInt(rawSpeed.replace(/[^0-9]/g, ""), 10);
+          if (num >= 20 && num <= 100) {
+            speedLimitKmh = num;
+            document.getElementById("speedLimitSign").innerText = speedLimitKmh;
+          }
+        }
+      } catch (e) {
+        // 道路データ未登録区間は現在の設定上限（デフォルト60km/h）を維持
+      }
+    }
+
+    function updateSpeedometer(kmh) {
+      const box = document.getElementById("speedometerBox");
+      document.getElementById("speedVal").innerText = kmh;
+
+      if (kmh > speedLimitKmh) {
+        box.classList.add("overspeed");
+        const now = Date.now();
+        // 10秒おきに音声でも速度超過を警告
+        if (now - lastSpeedWarnMs > 10000) {
+          lastSpeedWarnMs = now;
+          speakJapanese(`速度超過です。制限速度は${speedLimitKmh}キロです。スピードを落としてください。`);
+        }
+      } else {
+        box.classList.remove("overspeed");
+      }
+    }
+
+    // ==========================================
+    // 日本語音声案内エンジン
     // ==========================================
     function unlockSpeech() {
       if (!('speechSynthesis' in window)) return;
@@ -871,10 +1037,9 @@
     }
 
     // ==========================================
-    // 本格カーナビ開始・ルート計算・300m案内・自動リルート
+    // 本格カーナビ開始・交通規制注意・300m案内・リルート
     // ==========================================
     async function startNavigation(destLat, destLng, destName) {
-      // ポップアップをすべて閉じる
       document.querySelectorAll('.maplibregl-popup').forEach(p => p.remove());
 
       if (!lastPos) {
@@ -889,7 +1054,6 @@
       navDestination = { lat: destLat, lng: destLng, name: destName || "目的地" };
       spokenFlags = {};
 
-      // UIをナビモードへ切り替え
       document.getElementById("normalTopBar").style.display = "none";
       document.getElementById("statusPill").style.display = "none";
       document.getElementById("gpsTrackBtn").style.display = "none";
@@ -897,12 +1061,20 @@
       document.getElementById("navSideControls").style.display = "flex";
       document.getElementById("navHudBottom").style.display = "flex";
 
-      setTrackingState(true);
+      // 交通規制注意バナーを6秒間表示
+      const caution = document.getElementById("cautionBanner");
+      caution.style.display = "block";
+      setTimeout(() => { caution.style.display = "none"; }, 6500);
+
+      // 開始した瞬間に必ず現在地・進行方向へ戻す
+      recenterToMe();
+
       await fetchAndApplyRoute(lastPos[0], lastPos[1], destLat, destLng, true);
     }
 
     async function recalculateRouteNow() {
       if (!isNavigating || !lastPos || !navDestination) return;
+      recenterToMe();
       speakJapanese("ルートを再検索します");
       await fetchAndApplyRoute(lastPos[0], lastPos[1], navDestination.lat, navDestination.lng, false);
     }
@@ -924,11 +1096,10 @@
         }
 
         const route = data.routes[0];
-        navRouteCoords = route.geometry.coordinates; // [[lng, lat], ...]
+        navRouteCoords = route.geometry.coordinates;
         navSteps = (route.legs && route.legs[0] && route.legs[0].steps) ? route.legs[0].steps : [];
         spokenFlags = {};
 
-        // 地図上の青いルート線を描画
         if (map && map.getSource('nav-route')) {
           map.getSource('nav-route').setData({
             type: 'Feature',
@@ -936,17 +1107,15 @@
           });
         }
 
-        // 合計時間・距離・到着時刻を更新
         updateEtaDisplay(route.distance, route.duration);
 
-        // 最初のステップ表示＆音声案内
         if (navSteps.length > 0) {
           updateNavigationProgress(startLat, startLng);
           if (isInitial) {
             const firstTurn = navSteps.length > 1 ? navSteps[1] : navSteps[0];
             const firstDist = Math.round(navSteps[0].distance / 10) * 10;
             const turnText = formatManeuverJapanese(firstTurn.maneuver);
-            speakJapanese(`${navDestination.name}まで案内を開始します。およそ${firstDist}メートル先、${turnText}です。`);
+            speakJapanese(`ルート案内を開始します。実際の交通規制に従って走行してください。およそ${firstDist}メートル先、${turnText}です。`);
           }
         }
       } catch (e) {
@@ -974,7 +1143,6 @@
     function updateNavigationProgress(curLat, curLng) {
       if (!navDestination || navSteps.length === 0) return;
 
-      // 1. 目的地への到着判定（35m以内）
       const distToDest = calcDistanceMeters(curLat, curLng, navDestination.lat, navDestination.lng);
       if (distToDest <= 35) {
         speakJapanese(`目的地、${navDestination.name}周辺に到着しました。案内を終了します。`);
@@ -986,7 +1154,6 @@
         return;
       }
 
-      // 2. ルート逸脱チェック（ルート線から45m以上離れたら自動リルート）
       const minDistFromRoute = getMinDistanceToRouteMeters(curLat, curLng, navRouteCoords);
       if (minDistFromRoute > 45 && !isRerouting) {
         speakJapanese("ルートを外れました。再検索します。");
@@ -994,11 +1161,9 @@
         return;
       }
 
-      // 3. 次に曲がる交差点（ステップ）を特定
-      // navSteps[0]は現在走行中の道路、navSteps[1]が次の曲がり角
       let nextStepIdx = navSteps.length > 1 ? 1 : 0;
       for (let i = 1; i < navSteps.length; i++) {
-        const loc = navSteps[i].maneuver.location; // [lng, lat]
+        const loc = navSteps[i].maneuver.location;
         const d = calcDistanceMeters(curLat, curLng, loc[1], loc[0]);
         if (d > 18) {
           nextStepIdx = i;
@@ -1015,13 +1180,11 @@
       const turnLabel = formatManeuverJapanese(targetStep.maneuver);
       const roadName = targetStep.name || (nextStepIdx === navSteps.length - 1 ? navDestination.name : "道なり");
 
-      // 上部グリーンパネルの表示を更新
       document.getElementById("navArrowIcon").innerText = arrow;
       document.getElementById("navStepDist").innerText = roundedDist >= 1000 ? `${(roundedDist/1000).toFixed(1)}km` : `${roundedDist}m`;
       document.getElementById("navDirLabel").innerText = turnLabel;
       document.getElementById("navStreetName").innerText = roadName;
 
-      // 「その先」の予告パネル（さらに次の曲がり角がある場合）
       const nextPill = document.getElementById("navNextPill");
       if (nextStepIdx + 1 < navSteps.length) {
         const afterStep = navSteps[nextStepIdx + 1];
@@ -1032,15 +1195,13 @@
         nextPill.style.display = "none";
       }
 
-      // 残り全体の距離・時間もリアルタイム概算更新
       let remDist = distToTurn;
       for (let i = nextStepIdx; i < navSteps.length; i++) {
         remDist += navSteps[i].distance;
       }
-      const remSec = remDist / 9.5; // 平均時速約34km換算
+      const remSec = remDist / 9.5;
       updateEtaDisplay(remDist, remSec);
 
-      // 4. 音声案内トリガー（300m手前・100m手前・35m手前）
       const stepKey300 = `${nextStepIdx}_300`;
       const stepKey100 = `${nextStepIdx}_100`;
       const stepKey35  = `${nextStepIdx}_35`;
@@ -1068,15 +1229,16 @@
         map.getSource('nav-route').setData({ type: 'FeatureCollection', features: [] });
       }
       if (map) {
-        map.easeTo({ pitch: 0, duration: 400 });
+        map.jumpTo({ pitch: 0 });
       }
 
+      document.getElementById("cautionBanner").style.display = "none";
       document.getElementById("navHudTop").style.display = "none";
       document.getElementById("navSideControls").style.display = "none";
       document.getElementById("navHudBottom").style.display = "none";
       document.getElementById("normalTopBar").style.display = "flex";
       document.getElementById("statusPill").style.display = "block";
-      document.getElementById("gpsTrackBtn").style.display = "block";
+      document.getElementById("gpsTrackBtn").style.display = "flex";
     }
 
     function getManeuverArrow(maneuver) {
@@ -1107,7 +1269,6 @@
       return "直進";
     }
 
-    // ルート線からの最短距離（メートル）を計算
     function getMinDistanceToRouteMeters(lat, lng, coords) {
       if (!coords || coords.length === 0) return 0;
       let minM = Infinity;
@@ -1178,7 +1339,7 @@
         card.onclick = () => {
           closeDrawer();
           setTrackingState(false);
-          map.flyTo({ center: [item.lng, item.lat], zoom: 17 });
+          map.jumpTo({ center: [item.lng, item.lat], zoom: 17 });
           if (markerPopupMap[item.id]) {
             markerPopupMap[item.id].addTo(map);
           }
@@ -1299,7 +1460,7 @@
       div.onclick = () => {
         document.getElementById("searchResults").style.display = "none";
         setTrackingState(false);
-        map.flyTo({ center: [item.lng, item.lat], zoom: 17 });
+        map.jumpTo({ center: [item.lng, item.lat], zoom: 17 });
         if (markerPopupMap[item.id]) {
           markerPopupMap[item.id].addTo(map);
         }
@@ -1434,7 +1595,7 @@
     async function placeDraftPin(lat, lng, defaultName) {
       setTrackingState(false);
       if (draftMarker) draftMarker.remove();
-      map.flyTo({ center: [lng, lat], zoom: Math.max(map.getZoom(), 17) });
+      map.jumpTo({ center: [lng, lat], zoom: Math.max(map.getZoom(), 17) });
 
       let resolvedName = defaultName;
       if (!resolvedName) {
